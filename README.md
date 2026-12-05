@@ -1,31 +1,29 @@
-# 🌱 MySpringBoot
+# MySpringBoot
 
-These are all the projects I created with **Spring Boot** to learn and improve my skills.
+คลังโปรเจกต์ฝึกพัฒนา Backend ด้วย Spring Boot ที่ศึกษาจาก YouTube และลงมือเขียนโค้ดด้วยตัวเองตั้งแต่ช่วงที่ยังไม่ได้ใช้ AI ช่วยเขียนโค้ด
 
----
+## Tech Stack
 
-## 📘 Projects
+- Java, Spring Boot (`3.5.6`), Maven
+- Spring Data JPA / Hibernate
+- MySQL (`mysql-connector-j`), Thymeleaf (`BorrowBookApp/`)
 
-### 1. FirstApp  
-My first app to study the basic structure.
+## แต่ละโปรเจกต์คืออะไร
 
-### 2. CrudApp  
-Built to learn how an app works with a database.
+- **`firstapp/`**: โปรเจกต์แรกสำหรับฝึกโครงสร้างพื้นฐานของ Spring Boot และการสร้าง Controller (`MyController.java`)
+- **`crudapp/`**: โปรเจกต์ฝึกเชื่อมต่อฐานข้อมูลและทำระบบ CRUD ด้วย `Person` Entity, `PersonRepository` และ DAO
+- **`BorrowBookApp/`**: ระบบจัดการการยืม-คืนหนังสือเวอร์ชันแรก เชื่อมต่อ MySQL ด้วย Spring Data JPA และแสดงผลหน้าเว็บผ่าน Thymeleaf (`index.html`, `form.html`, `data.html`)
+- **`BorrowBookAppV2/`**: เวอร์ชันปรับปรุงโครงสร้างใหม่ต่อจาก `BorrowBookApp` แยกชั้น `Services/` (`BookServices`, `PersonServices`, `Borrowingservices`), `repository/` (DAO) และเพิ่ม `ResourceNotFoundException` เพื่อให้ง่ายต่อการขยายและดูแลระบบ
 
-### 3. BorrowBookApp  
-A mini project to practice using **Spring Boot** with a database.  
-It is a book borrowing management app (first version) and is being improved.
+## จุดเด่นจากโค้ดที่ฝึกเขียน
 
-### 4. BorrowBookAppV2
-This project was developed from BorrowBookApp. It adds new functions, 
-improves the logic, and redesigns the system to make it easier to update and fix in the future.
+- **Code-First Database ด้วย JPA Annotations**: ใช้ `@Entity`, `@Table`, `@Id`, `@GeneratedValue(strategy = GenerationType.IDENTITY)` และ `@Column` คู่กับ `spring.jpa.hibernate.ddl-auto=update` เพื่อให้ Spring Boot สร้างและอัปเดตตารางใน MySQL (`my_library_data`) อัตโนมัติจากคลาส Java
+- **Entity Relationship (`BorrowBookAppV2/`)**: เชื่อมความสัมพันธ์ระหว่าง `Person`, `Book` และ `Borrowing` ด้วย `@ManyToOne`, `@JoinColumn` และ `@OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)`
+- **วิวัฒนาการโครงสร้างโค้ด**: ไล่ระดับจากไฟล์ Controller เดี่ยว (`firstapp/`) -> CRUD (`crudapp/`) -> MVC + Thymeleaf (`BorrowBookApp/`) -> แยก Service Layer และ Custom Exception (`BorrowBookAppV2/`)
 
----
+## การรันในเครื่อง
 
-## 📖 About
-This repository is for my learning and practice.  
-I use it to understand **backend development**, **databases**, and **web app structure**.
-
----
-
-✨ *Created by Sanucha Sondech*
+```powershell
+cd BorrowBookAppV2
+./mvnw spring-boot:run
+```
